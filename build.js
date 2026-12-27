@@ -7,6 +7,7 @@ const page = (title, desc, body) => `<!doctype html><html lang="en"><head><meta 
 <meta name="description" content="${esc(desc)}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400;800&display=swap">
 <link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/media/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" href="/feed.xml"></head><body>
 <header><div class="wrap"><a href="/">${esc(site.title)}</a><p>${esc(site.tagline)}</p></div></header>
 <main class="wrap">${body}</main><footer class="wrap">© ${new Date().getFullYear()} ${esc(site.author)}</footer></body></html>`;

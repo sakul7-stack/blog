@@ -31,4 +31,3 @@ Mostly because it's fun. I get to learn about Linux, networking, Docker, storage
 
 There is always something to fix, improve, or experiment with.
 
-More projects coming soon!
