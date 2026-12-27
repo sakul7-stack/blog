@@ -17,6 +17,7 @@ Instead of relying on multiple cloud services, I enjoy hosting things myself and
 - **OpenWrt** – For managing my home network and experimenting with networking.
 - **Jellyfin** – For streaming my personal media.
 - **AdGuard Home** – For network-wide ad blocking.
+- **FileBrowser Quantum** - For NAS services
 
 ## Hardware
 
