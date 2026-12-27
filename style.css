@@ -15,3 +15,4 @@ blockquote{margin:1.5rem 0;padding-left:1rem;border-left:5px solid var(--mark)}
 video,iframe{max-width:100%;width:100%}video{height:auto}iframe{aspect-ratio:16/9;height:auto;border:0}
 .pager{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line)}
 input[type=search]{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--mute);padding:.5rem .75rem;margin-bottom:2rem}[hidden]{display:none}
+#q { margin-top: 2rem; }
