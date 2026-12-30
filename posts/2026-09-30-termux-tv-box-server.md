@@ -8,8 +8,7 @@ root. No bricking risk.
 
 ![Termux on an Android TV box: Android 13.1, 32-bit ARM, 2 GB RAM, Ethernet](/media/termux/ssh_termux.png)
 
-My box: `dolphin Q96`, 32-bit ARM, 2 GB RAM, ~4.4 GB storage, Ethernet
-at `192.168.1.37`.
+My box: `dolphin Q96`, 32-bit ARM, 2 GB RAM, ~4.4 GB storage
 
 > **Better option if available:** if a Debian/Armbian image exists for
 > your chip, use it. Proper kernel, `systemd`, no Android fighting
