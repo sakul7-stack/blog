@@ -10,7 +10,7 @@ const page = (title, desc, body) => `<!doctype html><html lang="en"><head><meta 
 <link rel="icon" href="/media/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" href="/feed.xml"></head><body>
 <header><div class="wrap"><a href="/">${esc(site.title)}</a><p>${esc(site.tagline)}</p></div></header>
-<main class="wrap">${body}</main><footer class="wrap">© ${new Date().getFullYear()} <a href="https://kushal-kc.com.np/">${esc(site.author)}</a></footer></body></html>`;
+<main class="wrap">${body}</main><footer class="wrap">© ${new Date().getFullYear()} <a href="https://kushal-kc.com.np/">${esc(site.author)}</a></footer><script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copy';b.onclick=async()=>{try{await navigator.clipboard.writeText(p.querySelector('code')?.innerText??p.innerText);b.textContent='Copied';}catch{b.textContent='Select & copy manually';}setTimeout(()=>b.textContent='Copy',2000);};p.appendChild(b);});</script></body></html>`;
 const date = d => new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 
 fs.rmSync('dist', { recursive: true, force: true });
