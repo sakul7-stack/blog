@@ -17,7 +17,7 @@ With a USB RTL SDR dongle and a few pieces of wire, you can receive it, track it
 Nepal first flew radiosondes in 1978, but the Kirtipur station closed
 the same year. Regular flights returned decades later, run by the
 Department of Hydrology and Meteorology (DHM) at Tribhuvan
-University. That system, by GRAW of Germany, used 402.1 MHz.
+University. 
 
 Models and frequencies can change. Treat 402.1 MHz as a starting
 point, and confirm on your own waterfall.
