@@ -22,7 +22,7 @@ const posts = fs.readdirSync('posts').filter(f => f.endsWith('.md')).sort().reve
   const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!m) throw new Error(`${file}: add a --- title --- block at the top`);
   const meta = Object.fromEntries(m[1].split('\n').filter(l => l.includes(':'))
-    .map(l => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]));
+    .map(l => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim().replace(/^"(.*)"$/, '$1')]));
   return { ...meta, body: m[2].replace(/^\s*#\s+[^\n]*\n+/, ''), date: file.slice(0, 10), slug: file.slice(11, -3) };
 });
 const mins = p => Math.max(1, Math.ceil(p.body.split(/\s+/).length / 200));
