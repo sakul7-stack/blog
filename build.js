@@ -2,14 +2,21 @@ import fs from 'node:fs';
 import { marked } from 'marked';
 const site = JSON.parse(fs.readFileSync('site.json', 'utf8'));
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const flagCols = ['#2456c8','#fffdf5','#c8102e','#1e8c4f','#f2b705'];
+const flags = Array.from({length: 22}, (_, i) => {
+  const t = (i + .5) / 22, x = t * 1200;
+  const y = (1 - t) ** 2 * 10 + 2 * (1 - t) * t * 62 + t ** 2 * 10;
+  const ang = Math.atan((62 - 10) * (1 - 2 * t) * 2 / 1200) * 180 / Math.PI;
+  return `<rect x="${x - 19}" y="${y}" width="38" height="42" fill="${flagCols[i % 5]}" stroke="#3a2c1c" stroke-width="1.5" transform="rotate(${ang} ${x} ${y})"/>`;
+}).join('');
 const page = (title, desc, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400;800&family=Kalam:wght@400;700&display=swap">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/media/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" href="/feed.xml"></head><body>
-<header><div class="wrap"><a href="/">${esc(site.title)}</a><p>${esc(site.tagline)}</p></div></header>
+<header><svg class="flags" viewBox="0 0 1200 92" preserveAspectRatio="none" aria-hidden="true"><path d="M0,10 Q600,62 1200,10" fill="none" stroke="#3a2c1c" stroke-width="2.5"/>${flags}</svg><div class="wrap bar"><div><a href="/">${esc(site.title)}</a><p>${esc(site.tagline)}</p></div><span class="namaste">नमस्ते</span></div><svg class="dhaka" aria-hidden="true"><defs><pattern id="dhaka" width="48" height="28" patternUnits="userSpaceOnUse"><rect width="48" height="28" fill="#9d0d2a"/><polygon points="24,4 42,14 24,24 6,14" fill="#f3e9cf" stroke="#171717" stroke-width="2"/><polygon points="24,9 34,14 24,19 14,14" fill="#171717"/><polygon points="24,11.5 31,14 24,16.5 17,14" fill="#c8102e"/></pattern></defs><rect width="100%" height="100%" fill="url(#dhaka)"/></svg></header>
 <main class="wrap">${body}</main><footer class="wrap">© ${new Date().getFullYear()} <a href="https://kushal-kc.com.np/">${esc(site.author)}</a></footer><script>document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='⧉';b.title='Copy code';b.setAttribute('aria-label','Copy code');b.onclick=async()=>{try{await navigator.clipboard.writeText(p.querySelector('code')?.innerText??p.innerText);b.textContent='✓';}catch{b.textContent='✕';}setTimeout(()=>b.textContent='⧉',2000);};p.appendChild(b);});</script></body></html>`;
 const date = d => new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 
