@@ -1,6 +1,6 @@
 ---
 title: "Radiosonde Hunting: Track the weather Balloon"
-summary: A balloon goes up from Kirtipur every day at 5:45 AM. Track it with a RTL SDR and a homemade antenna and hunt it.
+summary: A balloon goes up from Kirtipur every day at 5:45 AM. Track it with a RTL SDR and a homemade antenna.
 ---
 
 Every day at **5:45 AM** (00:00 UTC), a weather balloon launches from
