@@ -9,9 +9,21 @@ const flags = Array.from({length: 22}, (_, i) => {
   const ang = Math.atan((62 - 10) * (1 - 2 * t) * 2 / 1200) * 180 / Math.PI;
   return `<rect x="${x - 19}" y="${y}" width="38" height="42" fill="${flagCols[i % 5]}" stroke="#3a2c1c" stroke-width="1.5" transform="rotate(${ang} ${x} ${y})"/>`;
 }).join('');
-const page = (title, desc, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
+const page = (title, desc, body, path = '/', type = 'website', image = '', jsonld = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+<meta name="author" content="${esc(site.author)}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="${site.url}${path}">
+<meta property="og:type" content="${type}">
+<meta property="og:url" content="${site.url}${path}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:site_name" content="${esc(site.title)}">
+${image ? `<meta property="og:image" content="${esc(image)}">\n` : ''}<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+${image ? `<meta name="twitter:image" content="${esc(image)}">\n` : ''}${jsonld ? `<script type="application/ld+json">${jsonld}</script>\n` : ''}<link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400;800&family=Kalam:wght@400;700&display=swap">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/media/favicon.svg" type="image/svg+xml">
@@ -36,13 +48,17 @@ const mins = p => Math.max(1, Math.ceil(p.body.split(/\s+/).length / 200));
 const link = (p, label) => p ? `<a href="/posts/${p.slug}/">${label}: ${esc(p.title)}</a>` : '<span></span>';
 for (const [i, p] of posts.entries()) {
   fs.mkdirSync(`dist/posts/${p.slug}`);
+  const img = p.body.match(/\((\/media\/[^)\s]+)\)/)?.[1];
+  const imgUrl = img ? `${site.url}${img}` : '';
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary ?? '', datePublished: p.date, author: { '@type': 'Person', name: site.author, url: 'https://kushal-kc.com.np/' }, mainEntityOfPage: `${site.url}/posts/${p.slug}/`, ...(imgUrl ? { image: imgUrl } : {}) });
   fs.writeFileSync(`dist/posts/${p.slug}/index.html`, page(`${p.title} | ${site.title}`, p.summary ?? '',
-    `<article><h1>${esc(p.title)}</h1><time datetime="${p.date}">${date(p.date)}</time> <time>, ${mins(p)} min read</time>${marked.parse(p.body)}</article><nav class="pager">${link(posts[i + 1], 'Previous')}${link(posts[i - 1], 'Next')}</nav><p><a href="/">All posts</a></p>`));
+    `<article><h1>${esc(p.title)}</h1><time datetime="${p.date}">${date(p.date)}</time> <time>, ${mins(p)} min read</time>${marked.parse(p.body)}</article><nav class="pager">${link(posts[i + 1], 'Previous')}${link(posts[i - 1], 'Next')}</nav><p><a href="/">All posts</a></p>`, `/posts/${p.slug}/`, 'article', imgUrl, ld));
 }
-fs.writeFileSync('dist/index.html', page(site.title, site.tagline, `<input id="q" type="search" placeholder="Search posts" aria-label="Search posts">` + posts.map(p =>
+const homeLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: site.author, alternateName: 'Kushal KC', url: 'https://kushal-kc.com.np/', jobTitle: 'Computer Engineering Student', affiliation: { '@type': 'CollegeOrUniversity', name: 'Pulchowk Campus, Institute of Engineering, Tribhuvan University' }, sameAs: ['https://kushal-kc.com.np/', 'https://github.com/sakul7-stack', 'https://x.com/sakulkc', 'https://plane.kushal-kc.com.np/', 'https://sonde.kushal-kc.com.np/'] });
+fs.writeFileSync('dist/index.html', page(site.title, site.tagline, `<p>Notes by <a href="https://kushal-kc.com.np/">Kushal K.C.</a> (Kushal KC), a Computer Engineering student at Pulchowk Campus, Nepal — on ADS-B and radiosonde tracking (<a href="https://plane.kushal-kc.com.np/">plane.kushal-kc.com.np</a>), SDR radio, homelab and embedded Linux. More: <a href="https://github.com/sakul7-stack">GitHub</a>.</p><input id="q" type="search" placeholder="Search posts" aria-label="Search posts">` + posts.map(p =>
   `<div class="item"><h2><a href="/posts/${p.slug}/">${esc(p.title)}</a></h2><p>${esc(p.summary ?? '')}</p><time datetime="${p.date}">${date(p.date)}</time></div>`).join('') + `<p id="none" hidden>No posts match. Try another word.</p><script>
 q.oninput = () => { let n = 0; document.querySelectorAll('.item').forEach(el => { el.hidden = !el.textContent.toLowerCase().includes(q.value.toLowerCase()); if (!el.hidden) n++; }); none.hidden = n > 0; };
-</script>`));
+</script>`, '/', 'website', '', homeLd));
 fs.writeFileSync('dist/404.html', page('Page not found', '', '<h1>Page not found</h1><p><a href="/">See all posts</a></p>'));
 const full = p => `${site.url}/posts/${p.slug}/`;
 fs.writeFileSync('dist/feed.xml', `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${esc(site.title)}</title><link>${site.url}/</link><description>${esc(site.tagline)}</description>${posts.map(p => `<item><title>${esc(p.title)}</title><link>${full(p)}</link><guid>${full(p)}</guid><pubDate>${new Date(p.date).toUTCString()}</pubDate><description>${esc(p.summary ?? '')}</description></item>`).join('')}</channel></rss>`);
