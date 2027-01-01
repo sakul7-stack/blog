@@ -10,7 +10,11 @@ down somewhere in the hills.
 
 With a USB RTL SDR dongle and a few pieces of wire, you can receive it, track it live, and go looking for it. 
 
+<div class="center">
+
 ![Weather balloon with radiosonde payload](/media/sonde/radiosonde.jpg)
+
+</div>
 
 ## Radiosondes in Nepal
 
